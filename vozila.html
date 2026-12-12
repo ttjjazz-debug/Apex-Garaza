@@ -7,45 +7,57 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Apex Garaža</a>
-    <nav>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
+      <div class="top-links">
+        <a href="kontakt.html">+ Povpraševanje</a>
+        <a href="zgodovina.html">★ Preverjena vozila</a>
+        <a href="vozila.html">● Katalog vozil</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <div class="nav-inner">
       <a href="index.html">Domov</a>
-      <a href="vozila.html">Vozila</a>
+      <a class="active" href="vozila.html">Vozila</a>
       <a href="zgodovina.html">Zgodovina in podatki</a>
       <a href="kontakt.html">Kontakt</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
-  <main>
-    <section class="hero">
-      <h1>Aktualna ponudba športnih vozil</h1>
-      <p>Pregled izbranih rabljenih športnih vozil s ključnimi tehničnimi podatki, prevoženimi kilometri in možnostjo vpogleda v zgodovino.</p>
-    </section>
-
-    <section class="grid">
+  <main class="container">
+    <h1 class="section-title">Aktualna ponudba športnih vozil</h1>
+    <div class="cards-grid">
       <article class="card">
-        <h2>Porsche 718 Cayman S (2019)</h2>
-        <p>Motor: 2.5 Turbo (257 kW / 350 KM) · Menjalnik: 7-stopenjski PDK · Prevoženi km: 48.200 km · Cena: 64.900 €</p>
-        <a class="btn" href="zgodovina.html">Vpogled v zgodovino</a>
+        <span class="badge">Letnik 2019 · 48.200 km</span>
+        <h2>Porsche 718 Cayman S</h2>
+        <p>Motor: 2.5 Turbo (257 kW / 350 KM) · Menjalnik: 7-stopenjski PDK · Pogon: zadaj · 1. lastnik, potrjena servisna knjiga.</p>
+        <div class="price">64.900 €</div>
+        <a class="btn-orange" href="zgodovina.html">Podrobna zgodovina</a>
       </article>
 
       <article class="card">
-        <h2>BMW M2 Competition (2020)</h2>
-        <p>Motor: 3.0 TwinPower Turbo (302 kW / 410 KM) · Menjalnik: 6-stopenjski ročni · Prevoženi km: 36.500 km · Cena: 58.500 €</p>
-        <a class="btn" href="zgodovina.html">Vpogled v zgodovino</a>
+        <span class="badge">Letnik 2020 · 36.500 km</span>
+        <h2>BMW M2 Competition</h2>
+        <p>Motor: 3.0 TwinPower Turbo (302 kW / 410 KM) · Menjalnik: 6-stopenjski ročni · Pogon: zadaj · Brez karambolov.</p>
+        <div class="price">58.500 €</div>
+        <a class="btn-orange" href="zgodovina.html">Podrobna zgodovina</a>
       </article>
 
       <article class="card">
-        <h2>Toyota GR Yaris Circuit (2021)</h2>
-        <p>Motor: 1.6 Turbo AWD (192 kW / 261 KM) · Menjalnik: 6-stopenjski ročni · Prevoženi km: 24.800 km · Cena: 39.900 €</p>
-        <a class="btn" href="zgodovina.html">Vpogled v zgodovino</a>
+        <span class="badge">Letnik 2021 · 24.800 km</span>
+        <h2>Toyota GR Yaris Circuit</h2>
+        <p>Motor: 1.6 Turbo (192 kW / 261 KM) · Menjalnik: 6-stopenjski ročni · Pogon: štirikolesni (AWD) · Tovarniška garancija.</p>
+        <div class="price">39.900 €</div>
+        <a class="btn-orange" href="zgodovina.html">Podrobna zgodovina</a>
       </article>
-    </section>
+    </div>
   </main>
 
   <footer>
-    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić)</p>
+    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić, 2026)</p>
   </footer>
 </body>
 </html>

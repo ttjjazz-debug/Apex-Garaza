@@ -7,38 +7,46 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Apex Garaža</a>
-    <nav>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
+      <div class="top-links">
+        <a href="kontakt.html">+ Povpraševanje</a>
+        <a href="zgodovina.html">★ Preverjena vozila</a>
+        <a href="vozila.html">● Katalog vozil</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <div class="nav-inner">
       <a href="index.html">Domov</a>
       <a href="vozila.html">Vozila</a>
       <a href="zgodovina.html">Zgodovina in podatki</a>
-      <a href="kontakt.html">Kontakt</a>
-    </nav>
-  </header>
+      <a class="active" href="kontakt.html">Kontakt</a>
+    </div>
+  </nav>
 
-  <main>
-    <section class="hero">
-      <h1>Kontakt in dogovor za ogled</h1>
-      <p>Imate vprašanje glede določenega vozila, tehnične dokumentacije ali želite rezervirati termin za ogled v živo? Pišite nam ali nas pokličite.</p>
-    </section>
-
-    <section class="grid">
+  <main class="container">
+    <h1 class="section-title">Kontakt in rezervacija ogleda</h1>
+    <div class="cards-grid">
       <article class="card">
-        <h2>Kontaktni podatki</h2>
-        <p>E-pošta: info@apexgaraza.si · Telefon: +386 3 000 000 · Lokacija: Celje, Slovenija</p>
+        <span class="badge">Salon in pregledna točka</span>
+        <h2>Apex Garaža Celje</h2>
+        <p>Naslov: Teharska cesta 42, 3000 Celje · E-pošta: info@apexgaraza.si · Telefon: +386 3 541 28 90</p>
       </article>
 
       <article class="card">
-        <h2>Odpiralni čas</h2>
-        <p>Ponedeljek–petek: 09:00–18:00 · Sobota: 09:00–13:00 (po predhodnem dogovoru) · Nedelja: zaprto</p>
-        <a class="btn" href="index.html">Nazaj na začetno stran</a>
+        <span class="badge">Delovni čas</span>
+        <h2>Ogledi in tehnično svetovanje</h2>
+        <p>Ponedeljek–petek: 09:00–18:00 · Sobota: 09:00–13:00 (po dogovoru) · Nedelja in prazniki: zaprto.</p>
+        <a class="btn-orange" href="index.html">Nazaj na iskalnik</a>
       </article>
-    </section>
+    </div>
   </main>
 
   <footer>
-    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić)</p>
+    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić, 2026)</p>
   </footer>
 </body>
 </html>

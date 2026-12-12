@@ -3,46 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apex Garaža — Preverjena rabljena športna vozila</title>
+  <title>Apex Garaža — Hitro iskanje športnih vozil</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Apex Garaža</a>
-    <nav>
-      <a href="index.html">Domov</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
+      <div class="top-links">
+        <a href="kontakt.html">+ Povpraševanje</a>
+        <a href="zgodovina.html">★ Preverjena vozila</a>
+        <a href="vozila.html">● Katalog vozil</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <a class="active" href="index.html">Domov</a>
       <a href="vozila.html">Vozila</a>
       <a href="zgodovina.html">Zgodovina in podatki</a>
       <a href="kontakt.html">Kontakt</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
-  <main>
-    <section class="hero">
-      <h1>Transparentna ponudba rabljenih športnih vozil</h1>
-      <p>Pri Apex Garaži združujemo podrobne tehnične specifikacije, preverjeno servisno evidenco in jasen vpogled v zgodovino vsakega vozila pred nakupom.</p>
-      <a class="btn" href="vozila.html">Preglej ponudbo vozil</a>
-    </section>
+  <section class="hero-banner">
+    <div class="search-box">
+      <h1>Hitro iskanje športnih vozil</h1>
+      <form class="search-grid" action="vozila.html" method="get">
+        <select aria-label="Znamka">
+          <option selected>Vse znamke</option>
+          <option>Porsche</option>
+          <option>BMW</option>
+          <option>Toyota</option>
+        </select>
 
-    <section class="grid">
+        <input type="text" placeholder="Cena od (€)" aria-label="Cena od">
+        <input type="text" placeholder="Cena do (€)" aria-label="Cena do">
+
+        <select aria-label="Prevoženih km do">
+          <option selected>Prevoženih km do</option>
+          <option>30.000 km</option>
+          <option>50.000 km</option>
+          <option>100.000 km</option>
+        </select>
+
+        <select aria-label="Model">
+          <option selected>Vsi modeli</option>
+          <option>718 Cayman S</option>
+          <option>M2 Competition</option>
+          <option>GR Yaris Circuit</option>
+        </select>
+
+        <input type="text" placeholder="Letnik od" aria-label="Letnik od">
+        <input type="text" placeholder="Letnik do" aria-label="Letnik do">
+
+        <select aria-label="Menjalnik in pogon">
+          <option selected>Menjalnik / pogon</option>
+          <option>Ročni (6-stopenjski)</option>
+          <option>Samodejni / PDK</option>
+          <option>Štirikolesni pogon (AWD)</option>
+        </select>
+      </form>
+
+      <div class="search-footer">
+        <div class="adv-note">
+          Transparentna zgodovina, servisna evidenca in tehnični podatki za vsako vozilo v ponudbi.
+        </div>
+        <a class="btn-orange" href="vozila.html">🔍 Iskanje vozil</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Izpostavljene prednosti Apex Garaže</h2>
+    <div class="cards-grid">
       <article class="card">
-        <h2>Preverjena zgodovina</h2>
-        <p>Vsako vozilo ima zabeleženo poreklo, število lastnikov, morebitna popravila in redne servise brez skritih podatkov.</p>
-        <a class="btn" href="zgodovina.html">Preveri zgodovino</a>
+        <span class="badge">Zgodovina</span>
+        <h2>Preverjen izvor in servisi</h2>
+        <p>Vsako vozilo ima jasno navedeno zgodovino lastništva, servisne posege in tehnično stanje brez skritih podatkov.</p>
+        <a class="btn-orange" href="zgodovina.html">Preveri zgodovino</a>
       </article>
 
       <article class="card">
-        <h2>Natančne tehnične lastnosti</h2>
-        <p>Jasno navedeni podatki o moči motorja, pogonu, menjalniku, masi in stanju ključnih sklopov za lažjo primerjavo.</p>
-        <a class="btn" href="vozila.html">Odpri katalog</a>
+        <span class="badge">Specifikacije</span>
+        <h2>Natančni tehnični podatki</h2>
+        <p>Pregled moči motorja, navora, menjalnika, mase in prevoženih kilometrov za lažjo primerjavo med športnimi modeli.</p>
+        <a class="btn-orange" href="vozila.html">Odpri ponudbo</a>
       </article>
 
       <article class="card">
-        <h2>Neposreden kontakt</h2>
-        <p>Dogovorite se za ogled vozila, tehnično svetovanje ali dodatno preverbo dokumentacije neposredno z ekipo.</p>
-        <a class="btn" href="kontakt.html">Stopi v stik</a>
+        <span class="badge">Svetovanje</span>
+        <h2>Dogovor za ogled in preverbo</h2>
+        <p>Stopite v stik z ekipo za dodatna vprašanja, tehnične podrobnosti ali rezervacijo termina za ogled vozila.</p>
+        <a class="btn-orange" href="kontakt.html">Kontakt</a>
       </article>
-    </section>
+    </div>
   </main>
 
   <footer>
