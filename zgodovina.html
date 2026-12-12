@@ -7,43 +7,63 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">Apex Garaža</a>
-    <nav>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
+      <div class="top-links">
+        <a href="kontakt.html">+ Povpraševanje</a>
+        <a href="zgodovina.html">★ Preverjena vozila</a>
+        <a href="vozila.html">● Katalog vozil</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <div class="nav-inner">
       <a href="index.html">Domov</a>
       <a href="vozila.html">Vozila</a>
-      <a href="zgodovina.html">Zgodovina in podatki</a>
+      <a class="active" href="zgodovina.html">Zgodovina in podatki</a>
       <a href="kontakt.html">Kontakt</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
-  <main>
-    <section class="hero">
-      <h1>Zgodovina vozila in tehnični karton</h1>
-      <p>Pregleden zapis lastništva, servisnih posegov, tehničnih pregledov in stanja ključnih sklopov za izbrano športno vozilo.</p>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <h2>Servisna zgodovina</h2>
-        <p>Vsi redni servisi olja, zavor in pogonskega sklopa so zabeleženi z datumom, kilometrino in potrditvijo servisa.</p>
-      </article>
-
-      <article class="card">
-        <h2>Lastništvo in poreklo</h2>
-        <p>Jasno razvidno število prejšnjih lastnikov, država prve registracije ter potrdilo o skladnosti dokumentacije.</p>
-      </article>
-
-      <article class="card">
-        <h2>Tehnične meritve</h2>
-        <p>Preverjen status karoserije, zavornega sistema, podvozja in diagnostike pred uvrstitvijo v ponudbo.</p>
-        <a class="btn" href="kontakt.html">Povprašaj po podrobnejšem poročilu</a>
-      </article>
-    </section>
+  <main class="container">
+    <h1 class="section-title">Tehnični karton in servisna zgodovina (primer vozila)</h1>
+    <table class="specs-table">
+      <thead>
+        <tr>
+          <th>Podatek</th>
+          <th>Vrednost / Status preverbe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Model vozila</td>
+          <td>Porsche 718 Cayman S (2019)</td>
+        </tr>
+        <tr>
+          <td>Število prejšnjih lastnikov</td>
+          <td>1 lastnik (slovensko poreklo, potrjena zgodovina registracij)</td>
+        </tr>
+        <tr>
+          <td>Servisna evidenca</td>
+          <td>Redno servisirano na pooblaščenem servisu (zadnji servis pri 46.900 km)</td>
+        </tr>
+        <tr>
+          <td>Stanje karoserije in laka</td>
+          <td>Izmerjena debelina laka na vseh delih — brez naknadnega lakiranja ali poškodb</td>
+        </tr>
+        <tr>
+          <td>Diagnostika motorja in menjalnika</td>
+          <td>Brez shranjenih napak, preverjen tlak polnjenja in delovanje sklopke PDK</td>
+        </tr>
+      </tbody>
+    </table>
+    <a class="btn-orange" href="kontakt.html">Zahtevaj celotno PDF poročilo o vozilu</a>
   </main>
 
   <footer>
-    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić)</p>
+    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić, 2026)</p>
   </footer>
 </body>
 </html>
