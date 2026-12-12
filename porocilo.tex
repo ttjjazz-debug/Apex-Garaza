@@ -1,0 +1,88 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[slovene]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\geometry{margin=2.5cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue
+}
+
+\title{\textbf{Apex Garaža -- Dokumentacija spletne rešitve in objave na GitHub Pages}}
+\author{Tjaž Pahor (ttjjazz-debug), Jakob Šimunić (JakobSimunic)}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Uvod in namen rešitve}
+Projekt \textbf{Apex Garaža} predstavlja spletno platformo za pregledno ponudbo rabljenih športnih vozil, kjer so v ospredju natančni tehnični podatki, preverjena servisna zgodovina ter jasen vpogled v stanje posameznega vozila.
+
+V okviru zaključnega dela smo celotno spletno mesto preoblikovali v strukturiranem, preglednem slogu po zgledu portala \emph{Avto.net} -- s temno modro zgornjo glavo, glavno navigacijsko vrstico, belim iskalnim okvirjem za hitro iskanje vozil, oranžnimi gumbi za poudarjene akcije ter preglednimi karticami in tabelami.
+
+\section{Struktura spletnega mesta in funkcionalnosti}
+Spletno mesto je sestavljeno iz štirih povezanih strani HTML in skupne slogovne predloge \texttt{style.css}:
+\begin{itemize}
+  \item \textbf{Domov (\texttt{index.html}):} hitro iskanje športnih vozil (znamka, model, cena od/do, letnik od/do, prevoženi kilometri do, menjalnik/pogon) ter izpostavljene prednosti platforme.
+  \item \textbf{Vozila (\texttt{vozila.html}):} katalog izbranih športnih vozil s ključnimi tehničnimi podatki, statusom zgodovine in ceno.
+  \item \textbf{Zgodovina in podatki (\texttt{zgodovina.html}):} podroben tehnični in servisni karton vozila (lastništvo, servisi, meritev laka, diagnostika) v pregledni tabeli.
+  \item \textbf{Kontakt (\texttt{kontakt.html}):} kontaktni podatki, lokacija pregledne točke ter delovni čas za oglede in svetovanje.
+\end{itemize}
+
+\section{Prikaz preoblikovanih strani}
+Na spodnjih posnetkih zaslona je prikazan končni videz vseh štirih strani spletne rešitve.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{slike/domov.png}
+  \caption{Začetna stran (\texttt{index.html}) s hitrim iskalnikom vozil.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{slike/vozila.png}
+  \caption{Pregled ponudbe športnih vozil (\texttt{vozila.html}).}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{slike/zgodovina.png}
+  \caption{Tehnični karton in servisna zgodovina (\texttt{zgodovina.html}).}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{slike/kontakt.png}
+  \caption{Kontaktna stran (\texttt{kontakt.html}).}
+\end{figure}
+
+\section{Git delovni tok in objava na GitHub Pages}
+Razvoj je potekal v repozitoriju \url{https://github.com/ttjjazz-debug/Apex-Garaza} z uporabo ukazne vrstice Git CLI, ločenih razvojnih vej, smiselnih commitov in združevanja sprememb v vejo \texttt{main}. Objava na \url{https://ttjjazz-debug.github.io/Apex-Garaza/} je avtomatizirana prek GitHub Actions (\texttt{.github/workflows/deploy.yml}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Element} & \textbf{Podatek} \\
+    \midrule
+    Repozitorij & \url{https://github.com/ttjjazz-debug/Apex-Garaza} \\
+    Objavljena stran & \url{https://ttjjazz-debug.github.io/Apex-Garaza/} \\
+    Glavne datoteke & \texttt{index.html}, \texttt{vozila.html}, \texttt{zgodovina.html}, \texttt{kontakt.html}, \texttt{style.css} \\
+    Avtomatizacija & \texttt{.github/workflows/deploy.yml} (GitHub Pages) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Povzetek tehničnih podatkov projekta.}
+\end{table}
+
+\section{Zaključek}
+S preoblikovanjem vmesnika, pripravo vseh štirih strani, vzpostavitvijo samodejne objave na GitHub Pages ter dokumentiranjem poteka dela je četrti del projektne naloge uspešno zaključen in pripravljen na oddajo.
+
+\end{document}
