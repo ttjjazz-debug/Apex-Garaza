@@ -2,51 +2,135 @@
 <html lang="sl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apex Garaža — Kontakt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apex Garaža – kontakt, delovni čas ter predstavitveno povpraševanje za ogled ali testno vožnjo.">
+  <title>Kontakt | Apex Garaža</title>
+  <link rel="preload" href="pisave/Manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="navigacija.js" defer></script>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
-      <div class="top-links">
-        <a href="kontakt.html">+ Povpraševanje</a>
-        <a href="zgodovina.html">★ Preverjena vozila</a>
-        <a href="vozila.html">● Katalog vozil</a>
+  <!-- Skupne SVG ikone -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.9 5.2a5.4 5.4 0 0 0-7.7 0L12 6.5l-1.2-1.3a5.4 5.4 0 0 0-7.7 7.7L12 21l8.9-8.1a5.4 5.4 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <!-- Enotna glava in navigacija -->
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Glavna navigacija">
+      <a class="logo" href="index.html" aria-label="Apex Garaža – domov">
+        <svg class="apex-mark" viewBox="0 0 50 34" aria-hidden="true">
+          <path fill="currentColor" d="M0 33 23 1h10L10 33zm15 0 9-12h9l-3.4-9.2L36 3l13 30H38l-2.1-5.8H26l-4 5.8z"/>
+        </svg>
+        <span>Apex <b>Garaža</b></span>
+      </a>
+      <ul class="nav-links" id="meni">
+        <li><a href="index.html">Domov</a></li>
+        <li><a href="vozila.html">Oglasi</a></li>
+        <li><a href="zgodovina.html">Zgodovina vozil</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a id="saved" class="icon-button" href="index.html#oglasi" aria-label="Shranjena vozila na domači strani" title="Shranjena vozila">
+          <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+        </a>
+        <a class="button" href="objavi.html">
+          <svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Objavi oglas
+        </a>
+        <button id="menu-toggle" class="icon-button" aria-label="Meni" aria-controls="meni" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
       </div>
-    </div>
-  </div>
+    </nav>
+  </header>
 
-  <nav class="main-nav">
-    <div class="nav-inner">
-      <a href="index.html">Domov</a>
-      <a href="vozila.html">Vozila</a>
-      <a href="zgodovina.html">Zgodovina in podatki</a>
-      <a class="active" href="kontakt.html">Kontakt</a>
-    </div>
-  </nav>
+  <!-- Glavna vsebina: podatki avtohiše, delovni čas in predstavitveni obrazec -->
+  <main class="container featured" style="padding-top: 36px;">
+    <p class="eyebrow" style="color: var(--muted);">Kontakt in dogovor za termin</p>
+    <h1 style="margin: 8px 0 28px; font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 800; letter-spacing: -.05em;">Kontakt – Apex Garaža</h1>
 
-  <main class="container">
-    <h1 class="section-title">Kontakt in rezervacija ogleda</h1>
-    <div class="cards-grid">
-      <article class="card">
-        <span class="badge">Salon in pregledna točka</span>
-        <h2>Apex Garaža Celje</h2>
-        <p>Naslov: Teharska cesta 42, 3000 Celje · E-pošta: info@apexgaraza.si · Telefon: +386 3 541 28 90</p>
-      </article>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 28px;">
+      <section aria-labelledby="podatki-naslov" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 6px #0e22300a, 0 0 0 1px #0e22300c; display: grid; gap: 10px;">
+        <h2 id="podatki-naslov" style="font-size: 1.35rem; font-weight: 800;">Podatki avtohiše</h2>
+        <p style="color: var(--muted);"><strong>Apex Garaža Celje</strong></p>
+        <p>Naslov: Teharska cesta 42, 3000 Celje</p>
+        <p>E-pošta: <a class="text-link" href="mailto:info@apexgaraza.si">info@apexgaraza.si</a></p>
+        <p>Telefon: +386 3 541 28 90</p>
+      </section>
 
-      <article class="card">
-        <span class="badge">Delovni čas</span>
-        <h2>Ogledi in tehnično svetovanje</h2>
-        <p>Ponedeljek–petek: 09:00–18:00 · Sobota: 09:00–13:00 (po dogovoru) · Nedelja in prazniki: zaprto.</p>
-        <a class="btn-orange" href="index.html">Nazaj na iskalnik</a>
-      </article>
+      <section aria-labelledby="urni-naslov" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 6px #0e22300a, 0 0 0 1px #0e22300c; display: grid; gap: 10px;">
+        <h2 id="urni-naslov" style="font-size: 1.35rem; font-weight: 800;">Delovni čas</h2>
+        <p>Ponedeljek–petek: 09:00–18:00</p>
+        <p>Sobota: 09:00–13:00 (po predhodnem dogovoru)</p>
+        <p>Nedelja in prazniki: zaprto</p>
+        <p style="color: var(--muted); font-size: .88rem;">Ogled vozila in testna vožnja sta možna ob predhodni najavi.</p>
+      </section>
     </div>
+
+    <section aria-labelledby="obrazec-naslov" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 6px #0e22300a, 0 0 0 1px #0e22300c;">
+      <h2 id="obrazec-naslov" style="font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">Povpraševanje ter ogled ali testna vožnja</h2>
+      <p style="color: var(--muted); font-size: .9rem; margin-bottom: 20px;">Predstavitveni obrazec za študijski projekt – izpolnitev polj ne pošlje e-pošte in ne ustvari dejanske rezervacije termina.</p>
+
+      <form style="display: grid; gap: 16px; max-width: 720px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            Ime in priimek
+            <input name="ime" type="text" placeholder="npr. Tjaž Pahor" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+          </label>
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            E-poštni naslov ali telefon
+            <input name="kontakt" type="text" placeholder="npr. ime.priimek@primer.si" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+          </label>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            Izbrano vozilo
+            <select name="vozilo" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600; background: white;">
+              <option value="bmw-320d">BMW 320d M Sport (2021)</option>
+              <option value="audi-a4">Audi A4 Avant 40 TDI (2020)</option>
+              <option value="golf-gti">Volkswagen Golf GTI (2022)</option>
+            </select>
+          </label>
+
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            Vrsta dogovora
+            <select name="namen" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600; background: white;">
+              <option value="povprasevanje">Splošno povpraševanje o vozilu</option>
+              <option value="ogled">Dogovor za ogled vozila</option>
+              <option value="testna-voznja">Dogovor za testno vožnjo</option>
+            </select>
+          </label>
+        </div>
+
+        <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700; max-width: 260px;">
+          Želeni datum (neobvezno)
+          <input name="datum" type="date" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+        </label>
+
+        <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+          Sporočilo ali vprašanje
+          <textarea name="sporocilo" rows="4" placeholder="Zapiši vprašanje o servisni zgodovini, opremi ali želenem terminu..." style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 500; resize: vertical;"></textarea>
+        </label>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <button class="button" type="reset">Počisti obrazec</button>
+          <a class="text-link" href="vozila.html">Nazaj na oglase <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </form>
+    </section>
   </main>
 
-  <footer>
-    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić, 2026)</p>
+  <!-- Enotna noga strani -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Apex Garaža</strong> · Tjaž Pahor in Jakob Šimunić</p>
+      <p>Študijski projekt · Slike in podatki o vozilih so ponazoritveni.</p>
+    </div>
   </footer>
 </body>
 </html>

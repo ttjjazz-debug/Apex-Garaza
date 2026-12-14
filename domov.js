@@ -127,6 +127,3 @@ for (const card of cards) {
   });
 }
 
-document.querySelector("#post-ad").addEventListener("click", () => {
-  document.querySelector("#new-ad").showModal();
-});

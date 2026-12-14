@@ -2,68 +2,112 @@
 <html lang="sl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apex Garaža — Zgodovina in podatki</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apex Garaža – pregled servisne zgodovine in tehničnih podatkov vozil v ponudbi.">
+  <title>Zgodovina vozil | Apex Garaža</title>
+  <link rel="preload" href="pisave/Manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="navigacija.js" defer></script>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
-      <div class="top-links">
-        <a href="kontakt.html">+ Povpraševanje</a>
-        <a href="zgodovina.html">★ Preverjena vozila</a>
-        <a href="vozila.html">● Katalog vozil</a>
+  <!-- Skupne SVG ikone -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.9 5.2a5.4 5.4 0 0 0-7.7 0L12 6.5l-1.2-1.3a5.4 5.4 0 0 0-7.7 7.7L12 21l8.9-8.1a5.4 5.4 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <!-- Enotna glava in navigacija -->
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Glavna navigacija">
+      <a class="logo" href="index.html" aria-label="Apex Garaža – domov">
+        <svg class="apex-mark" viewBox="0 0 50 34" aria-hidden="true">
+          <path fill="currentColor" d="M0 33 23 1h10L10 33zm15 0 9-12h9l-3.4-9.2L36 3l13 30H38l-2.1-5.8H26l-4 5.8z"/>
+        </svg>
+        <span>Apex <b>Garaža</b></span>
+      </a>
+      <ul class="nav-links" id="meni">
+        <li><a href="index.html">Domov</a></li>
+        <li><a href="vozila.html">Oglasi</a></li>
+        <li><a href="zgodovina.html" aria-current="page">Zgodovina vozil</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a id="saved" class="icon-button" href="index.html#oglasi" aria-label="Shranjena vozila na domači strani" title="Shranjena vozila">
+          <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+        </a>
+        <a class="button" href="objavi.html">
+          <svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Objavi oglas
+        </a>
+        <button id="menu-toggle" class="icon-button" aria-label="Meni" aria-controls="meni" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
       </div>
-    </div>
-  </div>
+    </nav>
+  </header>
 
-  <nav class="main-nav">
-    <div class="nav-inner">
-      <a href="index.html">Domov</a>
-      <a href="vozila.html">Vozila</a>
-      <a class="active" href="zgodovina.html">Zgodovina in podatki</a>
-      <a href="kontakt.html">Kontakt</a>
-    </div>
-  </nav>
+  <!-- Pregled servisne zgodovine za vozila v projektu -->
+  <main class="container featured" style="padding-top: 36px;">
+    <p class="eyebrow" style="color: var(--muted);">Preglednost pred nakupom</p>
+    <h1 style="margin: 8px 0 12px; font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 800; letter-spacing: -.05em;">Servisna zgodovina vozil</h1>
+    <p style="color: var(--muted); margin-bottom: 28px;">Povzetki zabeleženih servisov in lastništva za vozila iz kataloga Apex Garaže (študijski primer s ponazoritvenimi podatki).</p>
 
-  <main class="container">
-    <h1 class="section-title">Tehnični karton in servisna zgodovina (primer vozila)</h1>
-    <table class="specs-table">
-      <thead>
-        <tr>
-          <th>Podatek</th>
-          <th>Vrednost / Status preverbe</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Model vozila</td>
-          <td>Porsche 718 Cayman S (2019)</td>
-        </tr>
-        <tr>
-          <td>Število prejšnjih lastnikov</td>
-          <td>1 lastnik (slovensko poreklo, potrjena zgodovina registracij)</td>
-        </tr>
-        <tr>
-          <td>Servisna evidenca</td>
-          <td>Redno servisirano na pooblaščenem servisu (zadnji servis pri 46.900 km)</td>
-        </tr>
-        <tr>
-          <td>Stanje karoserije in laka</td>
-          <td>Izmerjena debelina laka na vseh delih — brez naknadnega lakiranja ali poškodb</td>
-        </tr>
-        <tr>
-          <td>Diagnostika motorja in menjalnika</td>
-          <td>Brez shranjenih napak, preverjen tlak polnjenja in delovanje sklopke PDK</td>
-        </tr>
-      </tbody>
-    </table>
-    <a class="btn-orange" href="kontakt.html">Zahtevaj celotno PDF poročilo o vozilu</a>
+    <div class="vehicle-grid">
+      <article class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="slike/vozila/bmw-320d.webp" width="1000" height="667" alt="Moder BMW 320d M Sport">
+        </div>
+        <div class="vehicle-content">
+          <h3>BMW 320d M Sport</h3>
+          <p style="color: var(--muted); font-size: .85rem; margin-top: 6px;">Letnik 2021 · 89.000 km · Dizel · 140 kW</p>
+          <p style="font-size: .92rem; margin-block: 12px;">En lastnik od prve registracije leta 2021. Pri 84.300 km so zamenjali motorno olje in oljni filter ter pregledali zavore.</p>
+          <div class="vehicle-bottom">
+            <data value="24900">24.900 €</data>
+            <a class="text-link details" href="podrobnosti.html?id=bmw-320d">Podrobnosti <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="slike/vozila/audi-a4.webp" width="1000" height="667" alt="Siv Audi A4 Avant 40 TDI">
+        </div>
+        <div class="vehicle-content">
+          <h3>Audi A4 Avant 40 TDI</h3>
+          <p style="color: var(--muted); font-size: .85rem; margin-top: 6px;">Letnik 2020 · 112.000 km · Dizel · 140 kW</p>
+          <p style="font-size: .92rem; margin-block: 12px;">Dva lastnika od prve registracije leta 2020. Pri 108.200 km so zamenjali motorno olje, zračni filter in sprednje zavorne ploščice.</p>
+          <div class="vehicle-bottom">
+            <data value="22500">22.500 €</data>
+            <a class="text-link details" href="podrobnosti.html?id=audi-a4">Podrobnosti <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="slike/vozila/golf-gti.webp" width="1000" height="667" alt="Rdeč Volkswagen Golf GTI">
+        </div>
+        <div class="vehicle-content">
+          <h3>Volkswagen Golf GTI</h3>
+          <p style="color: var(--muted); font-size: .85rem; margin-top: 6px;">Letnik 2022 · 65.000 km · Bencin · 180 kW</p>
+          <p style="font-size: .92rem; margin-block: 12px;">En lastnik od prve registracije leta 2022. Pri 60.000 km so zamenjali motorno olje in svečke ter pregledali podvozje.</p>
+          <div class="vehicle-bottom">
+            <data value="24900">24.900 €</data>
+            <a class="text-link details" href="podrobnosti.html?id=golf-gti">Podrobnosti <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
   </main>
 
-  <footer>
-    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić, 2026)</p>
+  <!-- Enotna noga strani -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Apex Garaža</strong> · Tjaž Pahor in Jakob Šimunić</p>
+      <p>Študijski projekt · Slike in podatki o vozilih so ponazoritveni.</p>
+    </div>
   </footer>
 </body>
 </html>

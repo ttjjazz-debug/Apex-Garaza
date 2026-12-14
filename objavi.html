@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apex Garaža – predstavitveni obrazec za objavo oglasa rabljenega športnega vozila.">
+  <title>Objavi oglas | Apex Garaža</title>
+  <link rel="preload" href="pisave/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="objavi.js" defer></script>
+</head>
+<body>
+  <!-- Skupne SVG ikone -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.9 5.2a5.4 5.4 0 0 0-7.7 0L12 6.5l-1.2-1.3a5.4 5.4 0 0 0-7.7 7.7L12 21l8.9-8.1a5.4 5.4 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M12 2c2 2 6 3.2 9 3.5v5c0 5.5-3.5 9.2-9 11.5-5.5-2.3-9-6-9-11.5v-5C6 5.2 10 4 12 2Z"/><path d="m8 12 2.7 2.7L16 9"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <!-- Enotna glava in navigacija -->
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Glavna navigacija">
+      <a class="logo" href="index.html" aria-label="Apex Garaža – domov">
+        <svg class="apex-mark" viewBox="0 0 50 34" aria-hidden="true">
+          <path fill="currentColor" d="M0 33 23 1h10L10 33zm15 0 9-12h9l-3.4-9.2L36 3l13 30H38l-2.1-5.8H26l-4 5.8z"/>
+        </svg>
+        <span>Apex <b>Garaža</b></span>
+      </a>
+      <ul class="nav-links" id="meni">
+        <li><a href="index.html">Domov</a></li>
+        <li><a href="vozila.html">Oglasi</a></li>
+        <li><a href="zgodovina.html">Zgodovina vozil</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a id="saved" class="icon-button" href="index.html#oglasi" aria-label="Shranjena vozila na domači strani" title="Shranjena vozila">
+          <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+        </a>
+        <a class="button" href="objavi.html" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Objavi oglas
+        </a>
+        <button id="menu-toggle" class="icon-button" aria-label="Meni" aria-controls="meni" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Predstavitveni obrazec za objavo vozila in predogled -->
+  <main class="container featured" style="padding-top: 36px;">
+    <p class="eyebrow" style="color: var(--muted);">Objava novega oglasa</p>
+    <h1 style="margin: 8px 0 12px; font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 800; letter-spacing: -.05em;">Obrazec za objavo vozila</h1>
+    <p style="color: var(--muted); margin-bottom: 28px;">Predstavitveni primer statične strani za študijski projekt – vneseni podatki in fotografije se obdelajo le lokalno v predogledu, brez shranjevanja v bazo ali zunanje objave.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start;">
+      <form id="objavi-obrazec" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 6px #0e22300a, 0 0 0 1px #0e22300c; display: grid; gap: 18px;">
+        <fieldset style="border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px;">
+          <legend style="font-weight: 800; padding-inline: 6px;">1. Identifikacija vozila (VIN)</legend>
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            Številka VIN (17 znakov)
+            <input id="vin" name="vin" type="text" maxlength="17" placeholder="npr. WBA5R1C09MFH12345" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+          </label>
+          <button class="text-link" type="button" id="izpolni-primer" style="justify-self: start;">Samodejno izpolni vzorčne podatke (BMW 320d M Sport)</button>
+        </fieldset>
+
+        <fieldset style="border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px;">
+          <legend style="font-weight: 800; padding-inline: 6px;">2. Tehnični podatki in cena</legend>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+              Znamka
+              <input id="znamka" name="znamka" type="text" placeholder="npr. BMW" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+            </label>
+            <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+              Model
+              <input id="model" name="model" type="text" placeholder="npr. 320d M Sport" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+            </label>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+            <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+              Letnik
+              <input id="letnik" name="letnik" type="number" min="1980" max="2026" placeholder="2021" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+            </label>
+            <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+              Kilometri
+              <input id="kilometri" name="kilometri" type="number" min="0" step="100" placeholder="89000" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+            </label>
+            <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+              Cena (€)
+              <input id="cena" name="cena" type="number" min="0" step="100" placeholder="24900" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 600;">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset style="border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px;">
+          <legend style="font-weight: 800; padding-inline: 6px;">3. Fotografije</legend>
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            Izberi fotografije vozila (ali uporabi privzeto fotografijo iz kataloga)
+            <input id="fotografije" name="fotografije" type="file" accept="image/*" multiple style="padding: 8px; border: 1px dashed var(--muted); border-radius: 8px; font: inherit; background: var(--paper);">
+          </label>
+        </fieldset>
+
+        <fieldset style="border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px;">
+          <legend style="font-weight: 800; padding-inline: 6px;">4. Opis vozila in servisna zgodovina</legend>
+          <label style="display: grid; gap: 6px; font-size: .85rem; font-weight: 700;">
+            Opis, oprema in servisna zgodovina
+            <textarea id="opis" name="opis" rows="4" placeholder="Vnesi opremo, stanje, zadnji servis in opombe..." style="padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-weight: 500; resize: vertical;"></textarea>
+          </label>
+        </fieldset>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <button class="button" type="button" id="gumb-predogled">Predogled oglasa</button>
+          <button class="button" type="submit" id="gumb-objavi">Objavi oglas (predstavitev)</button>
+        </div>
+      </form>
+
+      <!-- Predogled oglasa -->
+      <aside aria-labelledby="predogled-naslov" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 6px #0e22300a, 0 0 0 1px #0e22300c;">
+        <h2 id="predogled-naslov" style="font-size: 1.35rem; font-weight: 800; margin-bottom: 14px;">Predogled oglasa</h2>
+        <p id="opomba-predstavitev" style="font-size: .85rem; color: var(--muted); margin-bottom: 16px;">Predogled prikazuje vnesene podatke samo za namen predstavitve študijskega projekta.</p>
+
+        <article class="vehicle-card" style="margin-bottom: 16px;">
+          <div class="vehicle-image">
+            <img id="predogled-slika" src="slike/vozila/bmw-320d.webp" width="1000" height="667" alt="Predogled fotografije vozila">
+            <span class="verified"><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Predstavitveni osnutek</span>
+          </div>
+          <div class="vehicle-content">
+            <h3 id="predogled-naslov-vozila">BMW 320d M Sport</h3>
+            <p id="predogled-vin" style="font-size: .82rem; color: var(--muted); margin-top: 6px;">VIN: ni vnesen</p>
+            <ul class="vehicle-specs" style="margin-block: 12px 16px;">
+              <li>Letnik: <strong id="predogled-letnik">2021</strong></li>
+              <li>Kilometri: <strong id="predogled-km">89.000 km</strong></li>
+            </ul>
+            <p id="predogled-opis" style="font-size: .9rem; color: var(--ink); margin-bottom: 14px;">Vnesi opis vozila, opremo in opravljen servis.</p>
+            <div class="vehicle-bottom">
+              <data id="predogled-cena" value="24900">24.900 €</data>
+            </div>
+          </div>
+        </article>
+
+        <p id="stanje-predstavitve" role="status" style="font-size: .88rem; font-weight: 700; color: var(--red);">Oglas ni objavljen v živo – to je statični predstavitveni obrazec.</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Enotna noga strani -->
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Apex Garaža</strong> · Tjaž Pahor in Jakob Šimunić</p>
+      <p>Študijski projekt · Slike in podatki o vozilih so ponazoritveni.</p>
+    </div>
+  </footer>
+</body>
+</html>
