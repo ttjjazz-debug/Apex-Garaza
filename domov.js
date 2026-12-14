@@ -103,7 +103,6 @@ saved.addEventListener("click", () => {
 });
 
 // Shranjevanje je lokalno. Če je shramba blokirana, izbor velja do osvežitve.
-const dialog = document.querySelector("#car-info");
 for (const card of cards) {
   const favorite = card.querySelector(".favorite");
   const key = "apex:" + card.id;
@@ -125,17 +124,6 @@ for (const card of cards) {
       showCars("saved");
       title.focus({ preventScroll: true });
     }
-  });
-
-  card.querySelector(".details").addEventListener("click", () => {
-    dialog.querySelector("#car-name").textContent = card.querySelector("h3").textContent;
-    dialog.querySelector("#car-photo").replaceChildren(card.querySelector("img").cloneNode(true));
-    dialog.querySelector("#car-description").replaceChildren(
-      card.querySelector("data").cloneNode(true),
-      card.querySelector(".vehicle-specs").cloneNode(true),
-      card.querySelector("template").content.cloneNode(true)
-    );
-    dialog.showModal();
   });
 }
 

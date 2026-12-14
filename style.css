@@ -225,7 +225,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; border: 0; back
 }
 .vehicle-card:hover { box-shadow: 0 10px 24px #17243514; }
 .vehicle-image { overflow: hidden; background: var(--line); }
-.vehicle-image img, #car-photo img {
+.vehicle-image img {
   display: block;
   width: 100%;
   height: auto;
@@ -277,7 +277,7 @@ data { font-size: 1.48rem; font-weight: 800; letter-spacing: -.04em; }
 .site-footer { padding-block: 28px; color: #c6cbd3; background: var(--night); font-size: .83rem; }
 .site-footer strong { color: white; }
 
-/* Pogovorni okni */
+/* Pogovorno okno za oddajo oglasa */
 body:has(dialog[open]) { overflow: hidden; }
 dialog {
   width: min(510px, 92%);
@@ -291,10 +291,8 @@ dialog {
 dialog::backdrop { background: #090c14b8; }
 .dialog-body { padding: 28px; }
 .dialog-body h2 { font-size: 1.6rem; letter-spacing: -.04em; }
-.dialog-body h3 { font-size: 1rem; margin-top: 20px; }
 .dialog-body p { margin-block: 10px; color: var(--muted); }
 .dialog-body .button { margin-top: 14px; }
-.dialog-body data { color: #ca1528; font-size: 1.28rem; }
 #new-ad h2 { padding-right: 36px; }
 
 /* Ponudba, servisna zgodovina in kontakt */
