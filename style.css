@@ -489,3 +489,77 @@ body:has(> .topbar) {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Podrobnosti vozila */
+.car-nav .text-link { flex-direction: row-reverse; }
+.car-nav .text-link:hover { color: white; }
+.car-nav .icon { transform: rotate(180deg); }
+.car-nav .text-link:hover .icon { transform: translateX(-3px) rotate(180deg); }
+.car-page { padding-block: 36px 64px; }
+.car-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px; align-items: start; }
+
+/* Izbrani pogled je v prvi vrstici, vse sličice pa v drugi. */
+.car-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+.car-gallery label { display: contents; cursor: pointer; }
+.car-gallery input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.car-gallery img { width: 100%; object-fit: cover; }
+.car-gallery .thumb { grid-row: 2; aspect-ratio: 1.65; border-radius: 10px; }
+.car-gallery .photo {
+  display: none;
+  grid-area: 1 / 1 / 2 / -1;
+  aspect-ratio: 1.55;
+  border-radius: 16px;
+  cursor: default;
+}
+.car-gallery input:checked ~ .photo { display: block; }
+.car-gallery input:checked + .thumb { outline: 2px solid var(--red); outline-offset: 2px; }
+.car-gallery input:focus-visible + .thumb { outline: 3px solid #498df0; outline-offset: 2px; }
+
+.car-panel, .car-report {
+  padding: clamp(22px, 2.4vw, 36px);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.vin-link { display: inline-flex; gap: 6px; align-items: center; color: #06734c; font-weight: 750; font-size: .85rem; }
+.vin-link:hover { text-decoration: underline; }
+.car-panel h1 { margin: 12px 0 4px; font-size: clamp(1.7rem, 2.5vw, 2.4rem); line-height: 1.15; letter-spacing: -.05em; }
+.car-price { font-size: 1.75rem; font-weight: 800; color: #cd1427; letter-spacing: -.035em; }
+.car-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-block: 22px; }
+.car-specs dt { display: flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); }
+.car-specs .icon { width: 17px; }
+.car-specs dd { margin: 3px 0 0; font-size: 1.08rem; font-weight: 750; }
+.drive, .seller span { font-size: .92rem; color: var(--muted); }
+.seller { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-block: 18px; margin-top: 22px; }
+.car-panel .button, .car-panel .text-link { width: 100%; }
+.car-panel .text-link { margin-top: 16px; }
+.car-report { margin-top: 28px; scroll-margin-top: 20px; }
+.car-report .section-heading { flex-wrap: wrap; }
+.car-report dl div { display: grid; grid-template-columns: 23% 1fr; gap: 12px; padding-block: 16px; border-top: 1px solid var(--line); }
+.car-report dt { font-weight: 750; }
+.car-report dd { margin: 0; }
+.car-report p { font-size: .82rem; color: var(--muted); }
+@media (max-width: 930px) {
+  .car-page { max-width: 720px; padding-block: 22px 40px; }
+  .car-layout { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 620px) {
+  .car-gallery { gap: 8px; }
+  .car-gallery .thumb { border-radius: 6px; }
+  .car-report dl div { grid-template-columns: 1fr; gap: 4px; }
+  .car-nav .text-link { font-size: .8rem; gap: 5px; }
+  .car-specs { gap: 14px 6px; }
+}
+@media print {
+  .car-nav .text-link, .car-gallery, .car-panel .button, .car-page .text-link, .car-panel .seller { display: none; }
+  .car-layout { display: block; }
+  .car-page { width: 100%; padding: 0; }
+  .car-panel, .car-report { padding: 12px; break-inside: avoid; }
+  .car-report { margin-top: 12px; }
+  .site-header, .site-footer, body { background: white; color: black; }
+}
