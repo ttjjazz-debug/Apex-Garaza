@@ -1,102 +1,203 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage[slovene]{babel}
-\usepackage[T1]{fontenc}
-\usepackage{geometry}
-\usepackage{graphicx}
+\usepackage[margin=20mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,fancyhdr,caption}
 \usepackage{hyperref}
-\usepackage{booktabs}
-\usepackage{enumitem}
-
-\geometry{margin=2.5cm}
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue,
-  urlcolor=blue
-}
-
-\title{\textbf{Apex Garaža -- Dokumentacija spletne rešitve}}
-\author{Tjaž Pahor in Jakob Šimunić}
-\date{December 2026}
-
+\definecolor{ink}{HTML}{161B23}
+\definecolor{redapex}{HTML}{BF172C}
+\definecolor{muted}{HTML}{495666}
+\definecolor{pale}{HTML}{F1F3F6}
+\hypersetup{colorlinks=true,urlcolor=redapex,linkcolor=redapex,
+  pdftitle={Apex Garaža | Dokumentacija spletne strani},
+  pdfauthor={Tjaž Pahor in Jakob Šimunić},bookmarksnumbered=true}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\textcolor{redapex}{APEX}\, GARAŽA}
+\fancyhead[R]{\small\color{muted}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\color{muted}Tjaž Pahor \enspace / \enspace Jakob Šimunić}
+\fancyfoot[R]{\small\bfseries\strut\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=6pt}
+\newcommand{\naslov}[2]{%
+  \phantomsection\pdfbookmark[1]{#2}{#1}\label{str:#1}%
+  {\color{redapex}\rule{11mm}{2.4pt}}\par
+  {\fontsize{23}{26}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\podnaslov}[1]{\par\medskip{\large\bfseries #1\par}}
+\newcommand{\stran}[3]{%
+  \clearpage\markright{Navodila za obiskovalce \enspace / \enspace \texttt{#3}}%
+  \naslov{#1}{#2}}
+\newcommand{\posnetek}[2]{%
+  \par\smallskip
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=169mm,keepaspectratio]{slike/#1.png}
+    \captionof{figure}{#2}\label{fig:#1}
+  \end{minipage}\par}
+\newcommand{\vnos}[3]{\hyperref[str:#1]{\textbf{#2}} & #3 & \pageref{str:#1}\\[4pt]}
+\newcommand{\koda}[1]{\texttt{\small #1}}
 \begin{document}
+\color{ink}\raggedright
+\markright{Dokumentacija spletne strani \enspace / \enspace december 2026}
+\pdfbookmark[1]{Apex Garaža}{uvod}
+\noindent\makebox[0pt][l]{\includegraphics[width=\linewidth]{slike/naslovnica.jpg}}%
+\hspace{7mm}\raisebox{19mm}[0pt][0pt]{\begin{minipage}{0.50\linewidth}
+\color{white}\raggedright
+{\color{redapex}\rule{13mm}{3pt}}\par
+{\fontsize{28}{32}\selectfont\bfseries Apex Garaža\par}
+{\large Dokumentacija spletne strani\par}
+\end{minipage}}\par
+\medskip
+{\large\bfseries Tjaž Pahor in Jakob Šimunić\par}
+\medskip
+Apex Garaža je spletna stran izmišljene avtohiše v Celju. Obiskovalec lahko med tremi rabljenimi športnimi avtomobili poišče vozilo v svojem cenovnem razredu, pregleda fotografije in pred ogledom preveri, kdaj je bil opravljen zadnji servis.
 
-\maketitle
+\medskip\podnaslov{Kako so strani povezane}
+V glavni navigaciji izberete \textbf{Domov}, \textbf{Oglasi}, \textbf{Zgodovina vozil} ali \textbf{Kontakt}. Gumb \textbf{Objavi oglas} odpre obrazec za prodajalca. Podrobnosti posameznega vozila odprete na njegovi kartici. Klik na logotip vas vrne na začetno stran.
 
-\section{Opis rešitve in povezav}
-Projekt \textbf{Apex Garaža} je študijska spletna stran za pregled rabljenih športnih vozil s poudarkom na servisni zgodovini in osnovnih tehničnih podatkih. Spletno mesto povezuje več strani z običajnim HTML, CSS in JavaScriptom:
-\begin{itemize}
-  \item \textbf{Začetna stran (\texttt{index.html}):} temna glava z navigacijo in pisavo \emph{Manrope}, herojski razdelek, obrazec za hitro iskanje po znamki, modelu, letniku, ceni in gorivu, kartice izpostavljenih vozil ter lokalno shranjevanje priljubljenih vozil.
-  \item \textbf{Pregled oglasov (\texttt{vozila.html}):} filtri za ceno, letnik, prevožene kilometre, menjalnik in filter za preverjeno VIN poročilo, razvrščanje zadetkov, število zadetkov ter kartice vozil s povezavami na \texttt{podrobnosti.html?id=bmw-320d}, \texttt{podrobnosti.html?id=audi-a4} in \texttt{podrobnosti.html?id=golf-gti}.
-  \item \textbf{Podrobnosti vozila (\texttt{podrobnosti.html}):} galerija slik, tehnični podatki in povzetek servisne zgodovine glede na parameter \texttt{id} v naslovu.
-  \item \textbf{Objava oglasa (\texttt{objavi.html}):} statični predstavitveni obrazec za vnos VIN, znamke, modela, letnika, kilometrov, cene, fotografij in opisa z lokalnim predogledom brez shranjevanja v bazo ali zunanje objave.
-  \item \textbf{Zgodovina vozil (\texttt{zgodovina.html}):} pregled povzetkov lastništva in opravljenih servisov za vozila v projektu s povezavami na podrobnosti.
-  \item \textbf{Kontakt (\texttt{kontakt.html}):} podatki avtohiše v Celju, delovni čas ter predstavitveni obrazec za povpraševanje, ogled ali testno vožnjo brez prikazovanja lažne potrditve pošiljanja ali rezervacije.
-\end{itemize}
-Repozitorij se nahaja na naslovu \url{https://github.com/ttjjazz-debug/Apex-Garaza}, predvidena naslovna objava pa na \url{https://ttjjazz-debug.github.io/Apex-Garaza/}.
+\medskip
+\begin{tabularx}{\linewidth}{@{}p{39mm}Xr@{}}
+\toprule
+\textbf{Stran} & \textbf{Kaj lahko naredite} & \textbf{Str.}\\
+\midrule
+\vnos{domov}{Domov}{Izberete znamko in model ter shranite vozilo.}
+\vnos{vozila}{Oglasi}{Omejite ponudbo s filtri in razvrstite rezultate.}
+\vnos{podrobnosti}{Podrobnosti}{Pregledate galerijo, tehnične podatke in zadnji servis.}
+\vnos{zgodovina}{Zgodovina vozil}{Primerjate lastništvo in servisne posege pri vseh treh vozilih.}
+\vnos{kontakt}{Kontakt}{Preverite delovni čas in preizkusite obrazec za ogled.}
+\vnos{objavi}{Objavi oglas}{Vnesete podatke vozila in si ogledate osnutek oglasa.}
+\bottomrule
+\end{tabularx}
 
-\section{Struktura map in datotek}
-Glavne mape in datoteke v repozitoriju so:
-\begin{itemize}
-  \item \texttt{index.html}, \texttt{vozila.html}, \texttt{podrobnosti.html}, \texttt{objavi.html}, \texttt{zgodovina.html}, \texttt{kontakt.html} -- strani spletnega mesta.
-  \item \texttt{style.css} -- skupna slogovna predloga; \texttt{domov.js}, \texttt{vozila.js}, \texttt{podrobnosti.js}, \texttt{objavi.js}, \texttt{navigacija.js} -- skripte za interaktivnost.
-  \item \texttt{pisave/} -- pisava \texttt{Manrope.ttf} in licenca \texttt{OFL.txt}.
-  \item \texttt{slike/} in \texttt{slike/vozila/} -- fotografije vozil ter posnetki zaslona strani; v korenu so tudi žični modeli (\texttt{prva-stran.png} do \texttt{cetrta-stran.png}), \texttt{Funkcionalnosti.md}, \texttt{README.md}, \texttt{.gitignore}, \texttt{porocilo.tex} in \texttt{main.tex}.
-\end{itemize}
+\medskip\podnaslov{Obseg študijskega projekta}
+Podatki o vozilih in servisih so ponazoritveni. Oznaka VIN je del prikaza oglasa. Stran ne preverja identifikacijskih številk v zunanji evidenci. Obrazca za stik in objavo oglasa delujeta kot predstavitev v brskalniku.
 
-\section{Tehnologije, orodja in lokalni zagon}
-Rešitev uporablja \textbf{HTML5}, \textbf{CSS3} in \textbf{JavaScript} brez zunanjih ogrodij, za urejanje in verzioniranje pa \textbf{VS Code}, \textbf{Git Bash} (\textbf{Git CLI}) ter \textbf{LaTeX} za pripravo dokumentacije.
+\vfill
+\textbf{Spletna stran}\quad\url{https://ttjjazz-debug.github.io/Apex-Garaza/}\par
+\textbf{Repozitorij}\quad\url{https://github.com/ttjjazz-debug/Apex-Garaza}
 
-Za lokalni zagon repozitorij kloniramo z ukazom \texttt{git clone https://github.com/ttjjazz-debug/Apex-Garaza.git}, vstopimo v mapo \texttt{Apex-Garaza} in odpremo \texttt{index.html} neposredno v brskalniku (npr. Google Chrome). Pri delu v podmapi \texttt{/Apex-Garaza/} se uporabljajo relativne poti.
+\clearpage
+\markright{Tehnični opis}
+\naslov{zagon}{Zgradba projekta in lokalni zagon}
+Strani sva napisala v HTML5 in jih oblikovala s CSS. JavaScript v brskalniku filtrira oglase, menja fotografije in osvežuje predogled. Za urejanje datotek sva uporabila Visual Studio Code, za delo z vejami Git Bash, za dokumentacijo pa LaTeX.
 
-\section{Navodila za obiskovalca}
-Obiskovalec na začetni strani izbere filtre za iskanje ali označi priljubljena vozila s srcem. Na strani \texttt{vozila.html} lahko omeji zadetke s filtri, spremeni vrstni red razvrščanja in klikne na \emph{Podrobnosti} za ogled posameznega vozila. Na strani \texttt{objavi.html} lahko preizkusi vnos podatkov in predogled oglasa v predstavitvenem načinu, na strani \texttt{zgodovina.html} pregleda servisne povzetke, na strani \texttt{kontakt.html} pa najde podatke o avtohiši in delovnem času.
+\podnaslov{Mape in datoteke v repozitoriju}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{64mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Datoteka ali mapa} & \textbf{Namen}\\
+\midrule
+\koda{index.html}, \koda{vozila.html} & Začetna stran s hitrim iskanjem in katalog z naprednimi filtri.\\[3pt]
+\koda{podrobnosti.html}, \koda{zgodovina.html} & Posamezni oglas in pregled servisov vseh vozil.\\[3pt]
+\koda{kontakt.html}, \koda{objavi.html} & Podatki avtohiše in predstavitvena obrazca.\\[3pt]
+\koda{style.css}, \koda{pisave/} & Skupna slogovna predloga, pisava Manrope in njena licenca.\\[3pt]
+\koda{domov.js}, \koda{vozila.js} & Iskanje, filtri, razvrščanje in shranjevanje priljubljenih vozil v \koda{localStorage}.\\[3pt]
+\koda{podrobnosti.js}, \koda{objavi.js}, \koda{navigacija.js} & Izbira vozila glede na parameter \koda{id}, galerija, predogled oglasa in meni na manjših zaslonih.\\[3pt]
+\koda{slike/}, \koda{slike/vozila/} & Naslovna fotografija in posnetki zaslona za poročilo ter fotografije vozil v podmapi.\\[3pt]
+\koda{.github/workflows/deploy.yml} & Samodejna objava na GitHub Pages.\\[3pt]
+\koda{README.md}, \koda{.gitignore} & Opis projekta s povezavo in pravila za izključitev pomožnih datotek.\\[3pt]
+\koda{main.tex}, \koda{Funkcionalnosti.md}, žični modeli v korenu & Predhodna analiza, načrt funkcionalnosti in skice štirih strani.\\[3pt]
+\koda{porocilo.tex}, \koda{porocilo.pdf} & Izvorna koda te dokumentacije in različica za branje.\\
+\bottomrule
+\end{tabularx}\par}
 
-Pred oddajo smo preverili medsebojne povezave med stranmi ter prikaz na širšem in ožjem zaslonu v brskalniku.
+\podnaslov{Prenos in ogled na računalniku}
+V mapi, kamor želite prenesti projekt, odprite Git Bash in zaporedoma izvedite oba ukaza.
 
-\section{Posnetki končnih strani}
-V nadaljevanju so prikazani posnetki končnih strani spletnega mesta. Slika~\ref{fig:domov} prikazuje začetno stran, slika~\ref{fig:vozila} pregled vseh oglasov, slika~\ref{fig:podrobnosti} podrobnosti izbranega vozila, slika~\ref{fig:objavi} predstavitveni obrazec za objavo oglasa, slika~\ref{fig:zgodovina} servisno zgodovino vozil ter slika~\ref{fig:kontakt} kontaktno stran.
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\ttfamily\small git clone https://github.com/ttjjazz-debug/Apex-Garaza.git\\
+cd Apex-Garaza
+\end{minipage}}\par\endgroup
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{slike/domov.png}
-  \caption{Začetna stran spletnega mesta (\texttt{index.html}).}
-  \label{fig:domov}
-\end{figure}
+V preneseni mapi dvokliknite \koda{index.html}. V sistemu Windows lahko v Git Bashu uporabite tudi \mbox{\koda{start index.html}}. Vse poti do slik in skript so relativne, zato ohranite strukturo map. Za ogled zadostuje brskalnik z omogočenim JavaScriptom.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{slike/vozila.png}
-  \caption{Stran s filtri, razvrščanjem in karticami vozil (\texttt{vozila.html}).}
-  \label{fig:vozila}
-\end{figure}
+\podnaslov{Objava sprememb}
+Ko na vejo \koda{main} potisneva spremembo datoteke HTML, GitHub Actions pripravi vsebino repozitorija in jo objavi na GitHub Pages. Uspešno objavo sva preverila na začetni strani. Nova povezava \textbf{Zgodovina vozil} v nogi odpre pregled servisnih podatkov.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{slike/podrobnosti.png}
-  \caption{Prikaz podrobnosti in servisne zgodovine vozila (\texttt{podrobnosti.html}).}
-  \label{fig:podrobnosti}
-\end{figure}
+\stran{domov}{Iskanje na začetni strani}{index.html}
+Na sliki~\ref{fig:domov} je pod fotografijo avtomobila hitri iskalnik. Izberite znamko, model, najstarejši sprejemljivi letnik, najvišjo ceno ali vrsto goriva. Polja, ki jih ne želite omejiti, pustite pri privzetih vrednostih.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{slike/objavi.png}
-  \caption{Predstavitveni obrazec in predogled za objavo oglasa (\texttt{objavi.html}).}
-  \label{fig:objavi}
-\end{figure}
+\posnetek{domov}{Začetna stran s hitrim iskalnikom in tremi izpostavljenimi vozili.}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{slike/zgodovina.png}
-  \caption{Pregled servisne zgodovine vozil v projektu (\texttt{zgodovina.html}).}
-  \label{fig:zgodovina}
-\end{figure}
+\podnaslov{Kako najdete in shranite vozilo}
+Za iskanje bencinskega avtomobila v polju \textbf{Gorivo} izberite \textbf{Bencin} in kliknite \textbf{Poišči vozila}. Med izpostavljenimi vozili ostane Volkswagen Golf GTI.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.92\textwidth]{slike/kontakt.png}
-  \caption{Podatki avtohiše, delovni čas in obrazec na strani \texttt{kontakt.html}.}
-  \label{fig:kontakt}
-\end{figure}
+S klikom na srce na fotografiji shranite oglas. Srce v glavi strani odpre izbor shranjenih vozil. Izbor ostane v istem brskalniku, če ta dovoljuje lokalno shranjevanje. Za napredne filtre v meniju izberite \textbf{Oglasi}.
+
+\stran{vozila}{Filtriranje in razvrščanje oglasov}{vozila.html}
+V katalogu na sliki~\ref{fig:vozila} lahko določite razpon cen in letnikov, največje število prevoženih kilometrov ter vrsto menjalnika. Če pustite izbrano možnost \textbf{Samo z VIN poročilom}, ostanejo vidna vozila s to oznako.
+
+\posnetek{vozila}{Katalog s filtri, številom zadetkov in oglasi, razvrščenimi od najnovejšega vozila.}
+
+\podnaslov{Primer iskanja do 23.000 EUR}
+Kliknite \textbf{Ponastavi}. V polje \textbf{Cena do} vpišite \textbf{23000} in izberite \textbf{Uporabi filtre}. Med tremi vozili ostane Audi A4 Avant 40 TDI s ceno 22.500 EUR. S klikom na \textbf{Podrobnosti} odprete njegov oglas.
+
+Ceno vnašajte v korakih po 500 EUR, kilometre pa po 1.000 km. Za ponovno primerjavo vseh vozil kliknite \textbf{Ponastavi}. V seznamu \textbf{Razvrsti} lahko ponudbo uredite po letniku, ceni ali prevoženih kilometrih.
+
+\stran{podrobnosti}{Podrobnosti izbranega vozila}{podrobnosti.html}
+Na kartici izberite \textbf{Podrobnosti}. Oznaka v naslovu strani določa, kateri avtomobil se prikaže. Povezava \href{https://ttjjazz-debug.github.io/Apex-Garaza/podrobnosti.html?id=bmw-320d}{\koda{podrobnosti.html?id=bmw-320d}} odpre BMW 320d M Sport s slike~\ref{fig:podrobnosti}.
+
+\posnetek{podrobnosti}{BMW 320d M Sport z galerijo, tehničnimi podatki in povzetkom zgodovine.}
+
+\podnaslov{Ogled fotografij in servisnih podatkov}
+S sličicami pod glavno fotografijo preklapljate med pogledom od spredaj, zadnjim delom, kabino in platiščem. Povezava \textbf{Preverjen VIN} vas premakne do podatkov o lastništvu, poškodbah in zadnjem servisu. Tam lahko odprete okno za tiskanje in izberete shranjevanje v PDF.
+
+Gumb \textbf{Dogovori se za ogled} odpre kontaktno stran. Povezava \textbf{Pošlji povpraševanje} odpre privzeti poštni program z modelom vozila v zadevi.
+
+\stran{zgodovina}{Primerjava servisne zgodovine}{zgodovina.html}
+V glavnem meniju ali v nogi začetne strani izberite \textbf{Zgodovina vozil}. Na sliki~\ref{fig:zgodovina} ima vsako vozilo svojo kartico s številom lastnikov, stanjem števca in opisom zadnjega zabeleženega servisa.
+
+\posnetek{zgodovina}{Pregled lastništva in zadnjih servisov za BMW, Audi in Volkswagen.}
+
+\podnaslov{Koliko kilometrov je vozilo prevozilo od servisa?}
+Od trenutnega stanja števca odštejte število kilometrov ob zadnjem zabeleženem servisu. Pri BMW-ju je razlika med 89.000 km in 84.300 km enaka 4.700 km.
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Vozilo} & \textbf{Stanje števca} & \textbf{Zadnji servis} & \textbf{Od servisa}\\
+\midrule
+BMW 320d M Sport & 89.000 km & 84.300 km & 4.700 km\\
+Audi A4 Avant 40 TDI & 112.000 km & 108.200 km & 3.800 km\\
+Volkswagen Golf GTI & 65.000 km & 60.000 km & 5.000 km\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Za podrobnejši pregled izberite \textbf{Podrobnosti} na ustrezni kartici. Odpre se isti oglas, kot če bi vozilo izbrali v katalogu na strani~\pageref{str:vozila}.
+
+\stran{kontakt}{Stik z avtohišo in dogovor za ogled}{kontakt.html}
+Na strani \textbf{Kontakt} najdete naslov avtohiše v Celju, telefonsko številko, e-poštni naslov in delovni čas. Obrazec za povpraševanje je pod kontaktnimi podatki, kot prikazuje slika~\ref{fig:kontakt}.
+
+\posnetek{kontakt}{Kontaktni podatki, delovni čas in obrazec za izbiro vozila ter želenega termina.}
+
+\podnaslov{Kako preizkusite dogovor za testno vožnjo}
+Vnesite vzorčno ime in kontakt. V polju \textbf{Izbrano vozilo} preverite model, nato pri vrsti dogovora izberite \textbf{Dogovor za testno vožnjo}. Po želji dodajte datum in v sporočilu navedite uro, ki vam ustreza.
+
+Obrazec je predstavitven. Vpisani podatki se ne pošljejo avtohiši in termin se ne rezervira. Z gumbom \textbf{Počisti obrazec} povrnete začetne vrednosti, povezava \textbf{Nazaj na oglase} pa odpre katalog.
+
+\stran{objavi}{Priprava in predogled oglasa}{objavi.html}
+Gumb \textbf{Objavi oglas} v glavi strani odpre obrazec. Za hiter preizkus kliknite \textbf{Samodejno izpolni vzorčne podatke}. Na sliki~\ref{fig:objavi} sta prikazana izpolnjeni obrazec in osnutek za BMW 320d M Sport.
+
+\posnetek{objavi}{Vzorčni podatki o vozilu na levi in predogled oglasa na desni.}
+
+\podnaslov{Kako pripravite svoj osnutek}
+Vnesite identifikacijsko številko vozila (VIN), znamko, model, letnik, kilometre in ceno. Izberite fotografije ter opišite opremo, stanje in opravljene servise. Predogled uporabi prvo izbrano fotografijo.
+
+Kliknite \textbf{Predogled oglasa} in preverite podatke na kartici. Gumb \textbf{Objavi oglas (predstavitev)} prikaže pojasnilo. Oglas ostane v brskalniku in se ne doda v javni katalog.
 
 \end{document}
