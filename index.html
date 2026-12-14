@@ -2,107 +2,264 @@
 <html lang="sl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apex Garaža — Hitro iskanje športnih vozil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apex Garaža – rabljena športna vozila s pregledno servisno zgodovino.">
+  <title>Apex Garaža | Rabljena športna vozila</title>
+  <link rel="preload" href="pisave/Manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="domov.js" defer></script>
 </head>
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">APEX GARAŽA <span>.SI</span></a>
-      <div class="top-links">
-        <a href="kontakt.html">+ Povpraševanje</a>
-        <a href="zgodovina.html">★ Preverjena vozila</a>
-        <a href="vozila.html">● Katalog vozil</a>
+  <!-- Iste ikone uporabimo na več mestih. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.9 5.2a5.4 5.4 0 0 0-7.7 0L12 6.5l-1.2-1.3a5.4 5.4 0 0 0-7.7 7.7L12 21l8.9-8.1a5.4 5.4 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M12 2c2 2 6 3.2 9 3.5v5c0 5.5-3.5 9.2-9 11.5-5.5-2.3-9-6-9-11.5v-5C6 5.2 10 4 12 2Z"/><path d="m8 12 2.7 2.7L16 9"/></symbol>
+    <symbol id="year" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18"/></symbol>
+    <symbol id="km" viewBox="0 0 24 24"><path d="M2.8 18a10 10 0 1 1 18.4 0Z"/><path d="m12 14 4.5-5M6 12h.2M12 7v.2"/></symbol>
+    <symbol id="fuel" viewBox="0 0 24 24"><path d="M3 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17m-11 0h12M3 10h10m0 3h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V8l-4-4m1 1v3a2 2 0 0 0 3 2"/></symbol>
+    <symbol id="power" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Glavna navigacija">
+      <a class="logo" href="index.html" aria-label="Apex Garaža – domov">
+        <svg class="apex-mark" viewBox="0 0 50 34" aria-hidden="true">
+          <path fill="currentColor" d="M0 33 23 1h10L10 33zm15 0 9-12h9l-3.4-9.2L36 3l13 30H38l-2.1-5.8H26l-4 5.8z"/>
+        </svg>
+        <span>Apex <b>Garaža</b></span>
+      </a>
+      <ul class="nav-links" id="meni">
+        <li><a href="index.html" aria-current="page">Domov</a></li>
+        <li><a href="vozila.html">Oglasi</a></li>
+        <li><a href="zgodovina.html">Zgodovina vozil</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="saved" class="icon-button" aria-label="Shranjena vozila" title="Shranjena vozila" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+        </button>
+        <button class="button" id="post-ad" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#plus"/></svg> Objavi oglas
+        </button>
+        <button id="menu-toggle" class="icon-button" aria-label="Meni" aria-controls="meni" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
       </div>
-    </div>
-  </div>
+    </nav>
+  </header>
 
-  <nav class="main-nav">
-    <div class="nav-inner">
-      <a class="active" href="index.html">Domov</a>
-      <a href="vozila.html">Vozila</a>
-      <a href="zgodovina.html">Zgodovina in podatki</a>
-      <a href="kontakt.html">Kontakt</a>
-    </div>
-  </nav>
-
-  <section class="hero-banner">
-    <div class="search-box">
-      <h1>Hitro iskanje športnih vozil</h1>
-      <form class="search-grid" action="vozila.html" method="get">
-        <select aria-label="Znamka">
-          <option selected>Vse znamke</option>
-          <option>Porsche</option>
-          <option>BMW</option>
-          <option>Toyota</option>
-        </select>
-
-        <input type="text" placeholder="Cena od (€)" aria-label="Cena od">
-        <input type="text" placeholder="Cena do (€)" aria-label="Cena do">
-
-        <select aria-label="Prevoženih km do">
-          <option selected>Prevoženih km do</option>
-          <option>30.000 km</option>
-          <option>50.000 km</option>
-          <option>100.000 km</option>
-        </select>
-
-        <select aria-label="Model">
-          <option selected>Vsi modeli</option>
-          <option>718 Cayman S</option>
-          <option>M2 Competition</option>
-          <option>GR Yaris Circuit</option>
-        </select>
-
-        <input type="text" placeholder="Letnik od" aria-label="Letnik od">
-        <input type="text" placeholder="Letnik do" aria-label="Letnik do">
-
-        <select aria-label="Menjalnik in pogon">
-          <option selected>Menjalnik / pogon</option>
-          <option>Ročni (6-stopenjski)</option>
-          <option>Samodejni / PDK</option>
-          <option>Štirikolesni pogon (AWD)</option>
-        </select>
-      </form>
-
-      <div class="search-footer">
-        <div class="adv-note">
-          Transparentna zgodovina, servisna evidenca in tehnični podatki za vsako vozilo v ponudbi.
-        </div>
-        <a class="btn-orange" href="vozila.html">🔍 Iskanje vozil</a>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">Rabljena športna vozila</p>
+        <h1 id="hero-title">Najdi svoj<br>naslednji avto<span>.</span></h1>
+        <p class="hero-description">Preveri servisno zgodovino še pred prvim ogledom.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main class="container">
-    <h2 class="section-title">Izpostavljene prednosti Apex Garaže</h2>
-    <div class="cards-grid">
-      <article class="card">
-        <span class="badge">Zgodovina</span>
-        <h2>Preverjen izvor in servisi</h2>
-        <p>Vsako vozilo ima jasno navedeno zgodovino lastništva, servisne posege in tehnično stanje brez skritih podatkov.</p>
-        <a class="btn-orange" href="zgodovina.html">Preveri zgodovino</a>
-      </article>
+    <form class="search-form container" action="#oglasi" role="search" aria-label="Iskanje med izpostavljenimi vozili">
+      <label class="field">
+        Znamka
+        <span>
+          <select name="znamka" id="znamka">
+            <option value="">Vse znamke</option>
+            <option>BMW</option>
+            <option>Audi</option>
+            <option>Volkswagen</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </span>
+      </label>
+      <label class="field">
+        Model
+        <span>
+          <select name="model" id="model">
+            <option value="">Vsi modeli</option>
+            <option>320d M Sport</option>
+            <option>A4 Avant 40 TDI</option>
+            <option>Golf GTI</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </span>
+      </label>
+      <label class="field">
+        Letnik od
+        <span>
+          <select name="letnik" id="letnik">
+            <option value="">Vsi letniki</option>
+            <option>2022</option>
+            <option>2021</option>
+            <option>2020</option>
+            <option>2019</option>
+            <option>2018</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </span>
+      </label>
+      <label class="field">
+        Cena do
+        <span>
+          <select name="cena" id="cena">
+            <option value="">Brez omejitve</option>
+            <option value="20000">20.000 €</option>
+            <option value="22500">22.500 €</option>
+            <option value="25000">25.000 €</option>
+            <option value="30000">30.000 €</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </span>
+      </label>
+      <label class="field">
+        Gorivo
+        <span>
+          <select name="gorivo" id="gorivo">
+            <option value="">Vsa goriva</option>
+            <option>Bencin</option>
+            <option>Dizel</option>
+          </select>
+          <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+        </span>
+      </label>
+      <button class="button search-button" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#search"/></svg> Poišči vozila
+      </button>
+    </form>
 
-      <article class="card">
-        <span class="badge">Specifikacije</span>
-        <h2>Natančni tehnični podatki</h2>
-        <p>Pregled moči motorja, navora, menjalnika, mase in prevoženih kilometrov za lažjo primerjavo med športnimi modeli.</p>
-        <a class="btn-orange" href="vozila.html">Odpri ponudbo</a>
-      </article>
+    <section class="featured container" aria-labelledby="oglasi">
+      <div class="section-heading">
+        <h2 id="oglasi" tabindex="-1" aria-live="polite">Izpostavljena vozila</h2>
+        <a class="text-link" href="vozila.html">Več oglasov <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button id="reset" class="text-link" hidden>Prikaži vse <svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <p class="empty" role="status" hidden></p>
+      <div class="vehicle-grid">
+        <article class="vehicle-card" data-brand="BMW" data-model="320d M Sport" id="bmw-320d">
+          <div class="vehicle-image">
+            <img src="slike/vozila/bmw-320d.webp" width="1000" height="667" alt="Moder BMW 320d M Sport pred moderno stavbo">
+            <span class="verified"><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Preverjen VIN</span>
+            <button class="favorite icon-button" aria-label="Shrani BMW 320d M Sport" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+            </button>
+          </div>
+          <div class="vehicle-content">
+            <h3>BMW 320d M Sport</h3>
+            <ul class="vehicle-specs">
+              <li><svg class="icon" aria-hidden="true"><use href="#year"/></svg> <time>2021</time></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#km"/></svg> 89.000 km</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#fuel"/></svg> <span class="fuel">Dizel</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#power"/></svg> 140 kW</li>
+            </ul>
+            <div class="vehicle-bottom">
+              <data value="24900">24.900 €</data>
+              <button class="text-link details" aria-haspopup="dialog" aria-label="Podrobnosti za BMW 320d M Sport">
+                Podrobnosti <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <template>
+            <p>Limuzina · 8-stopenjski avtomatski menjalnik · zadnji pogon</p>
+            <h3>Zadnji servis pri 84.300 km</h3>
+            <p>Motorno olje, oljni filter in pregled zavor.</p>
+          </template>
+        </article>
 
-      <article class="card">
-        <span class="badge">Svetovanje</span>
-        <h2>Dogovor za ogled in preverbo</h2>
-        <p>Stopite v stik z ekipo za dodatna vprašanja, tehnične podrobnosti ali rezervacijo termina za ogled vozila.</p>
-        <a class="btn-orange" href="kontakt.html">Kontakt</a>
-      </article>
-    </div>
+        <article class="vehicle-card" data-brand="Audi" data-model="A4 Avant 40 TDI" id="audi-a4">
+          <div class="vehicle-image">
+            <img src="slike/vozila/audi-a4.webp" width="1000" height="667" alt="Siv Audi A4 Avant z gorami v ozadju">
+            <span class="verified"><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Preverjen VIN</span>
+            <button class="favorite icon-button" aria-label="Shrani Audi A4 Avant 40 TDI" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+            </button>
+          </div>
+          <div class="vehicle-content">
+            <h3>Audi A4 Avant 40 TDI</h3>
+            <ul class="vehicle-specs">
+              <li><svg class="icon" aria-hidden="true"><use href="#year"/></svg> <time>2020</time></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#km"/></svg> 112.000 km</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#fuel"/></svg> <span class="fuel">Dizel</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#power"/></svg> 140 kW</li>
+            </ul>
+            <div class="vehicle-bottom">
+              <data value="22500">22.500 €</data>
+              <button class="text-link details" aria-haspopup="dialog" aria-label="Podrobnosti za Audi A4 Avant 40 TDI">
+                Podrobnosti <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <template>
+            <p>Karavan · 7-stopenjski S tronic menjalnik · sprednji pogon</p>
+            <h3>Zadnji servis pri 108.200 km</h3>
+            <p>Menjava olja, zračnega filtra in sprednjih zavornih ploščic.</p>
+          </template>
+        </article>
+
+        <article class="vehicle-card" data-brand="Volkswagen" data-model="Golf GTI" id="golf-gti">
+          <div class="vehicle-image">
+            <img src="slike/vozila/golf-gti.webp" width="1000" height="667" alt="Rdeč Volkswagen Golf GTI osme generacije">
+            <span class="verified"><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Preverjen VIN</span>
+            <button class="favorite icon-button" aria-label="Shrani Volkswagen Golf GTI" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
+            </button>
+          </div>
+          <div class="vehicle-content">
+            <h3>Volkswagen Golf GTI</h3>
+            <ul class="vehicle-specs">
+              <li><svg class="icon" aria-hidden="true"><use href="#year"/></svg> <time>2022</time></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#km"/></svg> 65.000 km</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#fuel"/></svg> <span class="fuel">Bencin</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#power"/></svg> 180 kW</li>
+            </ul>
+            <div class="vehicle-bottom">
+              <data value="24900">24.900 €</data>
+              <button class="text-link details" aria-haspopup="dialog" aria-label="Podrobnosti za Volkswagen Golf GTI">
+                Podrobnosti <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <template>
+            <p>Kombilimuzina · 7-stopenjski DSG menjalnik · sprednji pogon</p>
+            <h3>Zadnji servis pri 60.000 km</h3>
+            <p>Menjava olja in svečk ter pregled podvozja.</p>
+          </template>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>Apex Garaža — Projektna naloga (Tjaž Pahor, Jakob Šimunić, 2026)</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Apex Garaža</strong> · Tjaž Pahor in Jakob Šimunić</p>
+      <p>Študijski projekt · Slike in podatki o vozilih so ponazoritveni.</p>
+    </div>
   </footer>
+
+  <dialog id="car-info" aria-labelledby="car-name">
+    <form method="dialog">
+      <button class="close icon-button" aria-label="Zapri"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div id="car-photo"></div>
+    <div class="dialog-body">
+      <h2 id="car-name"></h2>
+      <div id="car-description"></div>
+      <a class="button" href="kontakt.html">Dogovori se za ogled <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+
+  <dialog id="new-ad" aria-labelledby="ad-title">
+    <form method="dialog">
+      <button class="close icon-button" aria-label="Zapri"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <div class="dialog-body">
+      <h2 id="ad-title">Objavi oglas</h2>
+      <p>Za objavo oglasa se obrni na ekipo Apex Garaže. Pripravi podatke o vozilu, številko VIN, fotografije in seznam opravljenih servisov.</p>
+      <a class="button" href="kontakt.html">Kontaktiraj ekipo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
 </body>
 </html>

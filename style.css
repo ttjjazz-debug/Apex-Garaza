@@ -1,267 +1,491 @@
+/* Skupne barve in pisava */
+@font-face {
+  font-family: Manrope;
+  src: url("pisave/Manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
-  --navy-dark: #07223d;
-  --navy-main: #0e3a66;
-  --orange: #f26b1d;
-  --orange-hover: #d95a10;
-  --bg-page: #eef1f5;
-  --white: #ffffff;
-  --text-dark: #1e293b;
-  --text-muted: #5a6778;
-  --border: #d5dce4;
+  --night: #0c0f14;
+  --ink: #14171c;
+  --muted: #596372;
+  --red: #e51d32;
+  --line: #e1e4e9;
+  --paper: #f6f7f9;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: var(--bg-page);
-  color: var(--text-dark);
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Manrope, "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
 }
-
-/* Zgornja temno modra vrstica (kot Avto.net) */
-.topbar {
-  background-color: var(--navy-dark);
-  color: var(--white);
-  border-bottom: 1px solid #164473;
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 3px solid #498df0; outline-offset: 4px; }
+.container { width: min(1200px, 88%); margin-inline: auto; }
+.icons { position: absolute; }
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.topbar-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0.75rem 1rem;
-  display: flex;
-  justify-content: space-between;
+.button, .text-link, .icon-button {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 10px;
+  font-size: .92rem;
+  font-weight: 750;
+  transition: background-color .18s, color .18s, box-shadow .18s;
 }
-
-.brand {
-  font-size: 1.65rem;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 0.5px;
-  color: var(--white);
-  text-decoration: none;
+.button {
+  background: var(--red);
+  color: white;
+  padding: 0 20px;
+  min-height: 44px;
+  border-radius: 9px;
 }
+.button:hover { background: #c71328; box-shadow: 0 5px 16px #ab0d251f; }
+.icon-button { border-radius: 50%; width: 40px; height: 40px; }
+.text-link .icon { color: var(--red); transition: transform .2s; }
+.text-link:hover { color: #ce1025; }
+.text-link:hover .icon { transform: translateX(3px); }
 
-.brand span {
-  color: var(--orange);
-  font-size: 1rem;
-  font-style: normal;
+/* Navigacija */
+.site-header { position: relative; z-index: 3; color: white; background: var(--night); }
+.navigation, .logo, .nav-actions, .nav-links { display: flex; align-items: center; }
+.navigation { justify-content: space-between; min-height: 78px; }
+.logo {
+  gap: 10px;
+  text-transform: uppercase;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -.045em;
+  white-space: nowrap;
 }
-
-.top-links a {
-  color: var(--white);
-  text-decoration: none;
-  font-size: 0.9rem;
-  margin-left: 1.25rem;
+.logo span { transform: skew(-9deg); }
+.logo b { font-weight: 500; letter-spacing: -.025em; }
+.apex-mark { width: 44px; color: #ff293b; }
+.nav-links { gap: clamp(24px, 2.8vw, 46px); }
+.nav-links a {
+  display: block;
+  position: relative;
+  padding-block: 12px;
   font-weight: 600;
+  font-size: .93rem;
+  color: #d3d6dd;
 }
-
-.top-links a:hover {
-  color: var(--orange);
+.nav-links a:hover, .nav-links a[aria-current] { color: white; }
+.nav-links a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fc283a;
 }
+.nav-actions { gap: 20px; }
+.nav-actions .icon-button:hover { background: #ffffff19; }
+.nav-actions .icon-button .icon { width: 23px; height: 23px; }
+.icon-button[aria-pressed="true"] .icon { color: var(--red); fill: currentColor; }
+#menu-toggle { display: none; }
 
-/* Glavna modra navigacija */
-.main-nav {
-  background-color: var(--navy-main);
+/* Fotografija in naslov */
+.hero {
+  background: linear-gradient(90deg, #04081055, transparent 62%),
+              url("slike/vozila/apex-911.webp") center 52% / cover no-repeat, #0b1524;
+  color: white;
 }
-
-.nav-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 1rem;
+.hero .container {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: max(368px, 32vw);
+  padding-block: 38px 96px;
 }
-
-.nav-inner a {
-  color: var(--white);
-  text-decoration: none;
-  padding: 0.7rem 1.2rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.nav-inner a:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.nav-inner a.active {
-  background-color: var(--white);
-  color: var(--navy-dark);
-}
-
-/* Temno ozadje za pasico iskalnika */
-.hero-banner {
-  background: linear-gradient(135deg, #0b2948 0%, #163e68 100%);
-  padding: 1.5rem 1rem 2rem;
-}
-
-.container {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* Bel iskalni blok (kot na Avto.net) */
-.search-box {
-  max-width: 1120px;
-  margin: 0 auto;
-  background-color: var(--white);
-  border-radius: 4px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-  padding: 1.25rem 1.5rem;
-}
-
-.search-box h1 {
-  font-size: 1.25rem;
-  color: var(--navy-dark);
-  margin-bottom: 1rem;
-}
-
-.search-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-}
-
-.search-grid select,
-.search-grid input {
-  width: 100%;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  font-size: 0.92rem;
-  background-color: var(--white);
-  color: var(--text-dark);
-}
-
-.search-footer {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
+.eyebrow {
+  display: flex;
   align-items: center;
+  gap: 13px;
+  color: #f1f3f6;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-weight: 750;
 }
-
-.adv-note {
-  background-color: #f8fafc;
-  border: 1px solid var(--border);
-  padding: 0.6rem 0.85rem;
-  border-radius: 3px;
-  font-size: 0.9rem;
-  color: var(--text-dark);
+.eyebrow::before {
+  content: "";
+  width: 35px;
+  height: 3px;
+  background: #ff2d3e;
+  transform: skew(-28deg);
 }
+.hero h1 {
+  margin: 16px 0 18px -.045em;
+  font-weight: 800;
+  font-size: clamp(3rem, 5.2vw, 5.75rem);
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+.hero h1 span { color: #ff2b3c; }
+.hero-description { color: #e2e5eb; font-size: clamp(.97rem, 1.25vw, 1.15rem); }
 
-.btn-orange {
-  display: inline-block;
-  text-align: center;
-  background-color: var(--orange);
-  color: var(--white);
-  border: none;
-  border-radius: 3px;
-  padding: 0.65rem 1.1rem;
-  font-size: 0.95rem;
-  font-weight: bold;
-  text-decoration: none;
+/* Iskalnik vozil */
+.search-form {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.04fr 1.16fr .93fr 1.02fr 1fr auto;
+  align-items: center;
+  margin-top: -50px;
+  padding: 23px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 10px 32px #14203910, 0 2px 6px #14203908;
+}
+.field {
+  padding-inline: clamp(15px, 1.8vw, 28px);
+  min-width: 0;
+  font-size: .78rem;
+  color: var(--muted);
+  font-weight: 600;
   cursor: pointer;
 }
+.field + .field { border-left: 1px solid var(--line); }
+.field:first-child { padding-left: 7px; }
+.field span { display: block; position: relative; }
+.field select {
+  display: block;
+  width: 100%;
+  height: 29px;
+  padding-right: 22px;
+  font-size: .97rem;
+  font-weight: 750;
+  letter-spacing: -.015em;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  appearance: none;
+}
+.field .icon {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  width: 17px;
+  color: var(--ink);
+}
+.field:hover .icon, .field:focus-within .icon { color: var(--red); }
+.search-button { min-height: 54px; padding-inline: 28px; font-size: 1rem; }
+.search-button .icon { width: 21px; height: 21px; stroke-width: 2.2; }
 
-.btn-orange:hover {
-  background-color: var(--orange-hover);
+/* Kartice z oglasi */
+.featured { padding-block: clamp(36px, 3.2vw, 56px) 72px; }
+.section-heading, .vehicle-bottom, .site-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-heading { margin-bottom: 24px; }
+.section-heading h2 {
+  scroll-margin-top: 40px;
+  font-size: clamp(1.65rem, 2.45vw, 2.15rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+.empty { padding-block: 36px; text-align: center; color: var(--muted); }
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.65vw, 24px);
+}
+.vehicle-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 2px 6px #0e22300a, 0 0 0 1px #0e22300c;
+  transition: box-shadow .22s;
+}
+.vehicle-card:hover { box-shadow: 0 10px 24px #17243514; }
+.vehicle-image { overflow: hidden; background: var(--line); }
+.vehicle-image img, #car-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.72;
+  object-fit: cover;
+  transition: transform .45s;
+}
+.vehicle-card:has(.details:hover) img { transform: scale(1.035); }
+.favorite, .close, .verified {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  background: #fffffff5;
+  box-shadow: 0 2px 6px #201c1c14;
+}
+.favorite:hover, .close:hover { color: var(--red); }
+.verified {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  right: auto;
+  left: 14px;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-weight: 750;
+  font-size: .73rem;
+  pointer-events: none;
+}
+.verified .icon { width: 16px; height: 16px; color: #087c56; stroke-width: 2.1; }
+.vehicle-content { padding: 20px 22px; }
+.vehicle-content h3 { font-size: 1.28rem; letter-spacing: -.04em; font-weight: 800; }
+.vehicle-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 550;
+  margin-block: 14px 20px;
+}
+.vehicle-specs li { display: flex; align-items: center; gap: 5px; }
+.vehicle-specs .icon { width: 16px; height: 16px; }
+.vehicle-bottom { border-top: 1px solid var(--line); padding-top: 15px; }
+data { font-size: 1.48rem; font-weight: 800; letter-spacing: -.04em; }
+.details { font-size: .85rem; gap: 6px; }
+.details::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.details:focus-visible::after { box-shadow: inset 0 0 0 3px #498df0; }
+.site-footer { padding-block: 28px; color: #c6cbd3; background: var(--night); font-size: .83rem; }
+.site-footer strong { color: white; }
+
+/* Pogovorni okni */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  width: min(510px, 92%);
+  max-width: none;
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  color: var(--ink);
+  overflow: auto;
+}
+dialog::backdrop { background: #090c14b8; }
+.dialog-body { padding: 28px; }
+.dialog-body h2 { font-size: 1.6rem; letter-spacing: -.04em; }
+.dialog-body h3 { font-size: 1rem; margin-top: 20px; }
+.dialog-body p { margin-block: 10px; color: var(--muted); }
+.dialog-body .button { margin-top: 14px; }
+.dialog-body data { color: #ca1528; font-size: 1.28rem; }
+#new-ad h2 { padding-right: 36px; }
+
+/* Ponudba, servisna zgodovina in kontakt */
+body:has(> .topbar) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-/* Kartice in vsebina pod iskalnikom */
-.section-title {
-  font-size: 1.2rem;
-  color: var(--navy-dark);
-  margin: 1.5rem 0 0.9rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid var(--navy-main);
+.topbar, .main-nav, .topbar ~ footer {
+  background: var(--night);
+  color: white;
+}
+
+.topbar-inner, .nav-inner, .top-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.topbar-inner, .nav-inner {
+  width: min(1200px, 88%);
+  margin-inline: auto;
+}
+
+.topbar-inner { justify-content: space-between; padding-block: 20px; }
+.topbar .brand { font-size: 1.4rem; font-weight: 800; font-style: italic; }
+.topbar .brand span { color: #ff5261; }
+.topbar a, .main-nav a { color: inherit; text-decoration: none; }
+.top-links { font-size: .85rem; color: #cbd0da; }
+.top-links a:hover { color: white; }
+.main-nav { border-top: 1px solid #ffffff24; }
+.nav-inner a { padding-block: 14px; font-size: .93rem; font-weight: 700; }
+.nav-inner a:hover, .nav-inner .active { box-shadow: inset 0 -3px var(--red); }
+
+.main-nav + main { flex: 1; padding-block: clamp(32px, 5vw, 72px); }
+.main-nav + main h1 {
+  margin: 0 0 32px;
+  font-size: clamp(1.7rem, 3.2vw, 2.65rem);
+  letter-spacing: -.04em;
+  line-height: 1.15;
 }
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-  margin-bottom: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
 }
 
-.card {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1.15rem;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+.cards-grid .card, .specs-table {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
 }
 
-.card h2 {
-  font-size: 1.1rem;
-  color: var(--navy-main);
-  margin-bottom: 0.45rem;
+.cards-grid .card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2vw, 32px);
+  overflow-wrap: anywhere;
 }
 
-.badge {
+.cards-grid .badge { color: var(--muted); font-size: .86rem; font-weight: 600; }
+.cards-grid h2 { margin: 12px 0; font-size: 1.3rem; letter-spacing: -.03em; }
+.cards-grid p { flex: 1; margin: 0 0 24px; color: var(--muted); line-height: 1.7; }
+.cards-grid .price { margin-bottom: 16px; font-size: 1.5rem; font-weight: 800; }
+
+.main-nav + main .btn-orange {
   display: inline-block;
-  background-color: #e6f0fa;
-  color: var(--navy-main);
-  font-size: 0.8rem;
-  font-weight: bold;
-  padding: 0.2rem 0.5rem;
-  border-radius: 3px;
-  margin-bottom: 0.5rem;
-}
-
-.price {
-  font-size: 1.15rem;
-  font-weight: bold;
-  color: var(--orange);
-  margin: 0.5rem 0;
-}
-
-.specs-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  margin-bottom: 1.5rem;
-}
-
-.specs-table th,
-.specs-table td {
-  padding: 0.7rem 0.9rem;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  font-size: 0.93rem;
-}
-
-.specs-table th {
-  background-color: var(--navy-main);
-  color: var(--white);
-}
-
-footer {
-  background-color: var(--navy-dark);
-  color: #cbd5e1;
+  padding: 13px 20px;
+  background: var(--red);
+  color: white;
   text-align: center;
-  padding: 1.25rem;
-  margin-top: 2.5rem;
-  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 9px;
 }
 
-@media (max-width: 768px) {
-  .search-grid {
-    grid-template-columns: 1fr 1fr;
+.main-nav + main .btn-orange:hover { background: #c31628; }
+.specs-table { width: 100%; margin-bottom: 24px; border-spacing: 0; overflow: hidden; }
+.specs-table th, .specs-table td { text-align: left; padding: clamp(10px, 2vw, 20px); }
+.specs-table th { background: var(--night); color: white; }
+.specs-table td { vertical-align: top; border-top: 1px solid var(--line); }
+.specs-table td:first-child { width: 32%; font-weight: 700; }
+.topbar ~ footer { text-align: center; padding: 24px 6%; font-size: .85rem; }
+.topbar ~ footer p { margin: 0; }
+
+@media (max-width: 700px) {
+  .top-links { display: none; }
+  .nav-inner { gap: 0 18px; }
+  .specs-table { table-layout: fixed; font-size: .9rem; overflow-wrap: anywhere; }
+  .specs-table th:first-child { width: 36%; }
+}
+
+/* Široki zasloni, tablice in telefoni */
+@media (min-width: 1600px) {
+  .container, .topbar-inner, .nav-inner { width: min(1400px, 82%); }
+  .hero h1 { font-size: 5.2rem; }
+  .hero .container { min-height: min(32vw, 700px); }
+}
+@media (max-width: 1200px) {
+  .vehicle-specs { display: grid; grid-template-columns: 1fr 1fr; }
+  .field { padding-inline: 14px; }
+  .field select { font-size: .88rem; }
+  .search-button { padding-inline: 20px; }
+  .vehicle-content { padding: 18px; }
+  .hero-description { max-width: 38vw; }
+}
+@media (max-width: 1050px) {
+  .container { width: 92%; }
+  .nav-actions { gap: 8px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: .87rem; }
+  .hero .container { min-height: 36vw; padding-block: 35px 88px; }
+  .search-form { padding: 16px; margin-top: -43px; }
+  .field { padding-inline: 10px; }
+  .search-button { font-size: .9rem; padding-inline: 16px; }
+  .vehicle-content { padding: 16px; }
+  .vehicle-content h3 { font-size: 1.08rem; }
+  .vehicle-bottom data { font-size: 1.2rem; }
+}
+@media (max-width: 920px) {
+  .navigation { min-height: 68px; }
+  #menu-toggle { display: inline-flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--night);
+    padding: 0 4% 18px;
   }
-  .search-footer {
-    grid-template-columns: 1fr;
+  .nav-links.open { display: grid; gap: 0; }
+  .nav-links a { border-top: 1px solid #ffffff24; }
+  .nav-links a[aria-current]::after { display: none; }
+  .hero { background-size: cover, 105% auto; background-position: center, center center; }
+  .hero .container { padding-block: 36px 64px; }
+  .hero h1 { font-size: 5.5vw; }
+  .hero-description { font-size: .89rem; }
+  .search-form { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; margin-top: -28px; }
+  .search-form .field { padding-inline: 16px; }
+  .field:nth-child(4) { border-left: none; }
+  .search-button { min-height: 48px; }
+  .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vehicle-specs { display: flex; }
+  .site-footer .container { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 700px) {
+  .container { width: calc(100% - 36px); }
+  .navigation { min-height: 64px; }
+  .logo { gap: 6px; font-size: 1rem; }
+  .apex-mark { width: 30px; }
+  .nav-actions { gap: 4px; margin-right: -6px; }
+  .nav-actions .button { min-height: 36px; padding-inline: 11px; font-size: .79rem; gap: 4px; }
+  .nav-actions .button .icon { width: 16px; }
+  .hero {
+    background: linear-gradient(#0b1524 calc(100% - 57vw), transparent calc(100% - 43vw)),
+                url("slike/vozila/apex-911.webp") right bottom / 171% auto no-repeat, #0b1524;
   }
+  .hero .container { padding-block: 30px 51vw; }
+  .eyebrow { font-size: .65rem; }
+  .hero h1 { font-size: clamp(2.35rem, 10.1vw, 3.2rem); margin-block: 12px; }
+  .hero-description { max-width: 320px; text-wrap: balance; }
+  .search-form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 17px 16px; gap: 16px; margin-top: -26px; }
+  .search-form .field { border: none; padding: 0; }
+  .field span { border-bottom: 1px solid var(--line); }
+  .field select { height: 33px; }
+  .search-button { padding-inline: 8px; gap: 6px; }
+  .featured { padding-block: 34px 40px; }
+  .section-heading { margin-bottom: 18px; }
+  .section-heading h2 { font-size: clamp(1.19rem, 5.2vw, 1.6rem); }
+  .section-heading .text-link { font-size: .8rem; gap: 4px; white-space: nowrap; }
+  .vehicle-grid { grid-template-columns: 1fr; gap: 22px; }
+  .vehicle-content { padding: 20px; }
+  .vehicle-content h3 { font-size: 1.25rem; }
+  .vehicle-bottom data { font-size: 1.4rem; }
+  .vehicle-specs { gap: 10px; }
+  .dialog-body { padding: 20px; }
+}
+@media (max-width: 425px) {
+  .logo span { display: flex; flex-direction: column; line-height: 1; font-size: 1.06rem; }
+  .logo b { font-size: .64rem; letter-spacing: .075em; }
+  .search-button { font-size: .8rem; }
+  .field select { font-size: .82rem; padding-right: 16px; }
+  .vehicle-specs { display: grid; }
+}
+@media (max-width: 355px) {
+  .search-button .icon, .nav-actions .button .icon { display: none; }
+  .search-form { gap: 14px 10px; padding-inline: 12px; }
+  .section-heading .text-link .icon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
